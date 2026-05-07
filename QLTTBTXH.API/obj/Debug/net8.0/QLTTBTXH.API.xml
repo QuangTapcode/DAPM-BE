@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>QLTTBTXH.API</name>
+    </assembly>
+    <members>
+        <member name="M:QLTTBTXH.API.Controllers.AuthController.Login(QLTTBTXH.API.DTOs.Auth.LoginDto)">
+            <summary>Đăng nhập bằng email hoặc số điện thoại. Trả về JWT.</summary>
+        </member>
+        <member name="M:QLTTBTXH.API.Controllers.AuthController.Register(QLTTBTXH.API.DTOs.Auth.RegisterDto)">
+            <summary>Đăng ký (giống sp_DangKyNguoiDung_TuSinhMa) — mặc định gán vai trò NGGT và NGNN.</summary>
+        </member>
+        <member name="M:QLTTBTXH.API.Controllers.AuthController.Profile">
+            <summary>Lấy thông tin người dùng hiện tại từ JWT.</summary>
+        </member>
+        <member name="M:QLTTBTXH.API.Controllers.AuthController.ChangePassword(QLTTBTXH.API.DTOs.Auth.ChangePasswordDto)">
+            <summary>Đổi mật khẩu.</summary>
+        </member>
+        <member name="M:QLTTBTXH.API.Controllers.AuthController.Logout">
+            <summary>Đăng xuất (stateless – chỉ để FE xóa token).</summary>
+        </member>
+        <member name="M:QLTTBTXH.API.Controllers.AuthController.Refresh">
+            <summary>Refresh token đơn giản — reissue token cho user đang hợp lệ.</summary>
+        </member>
+        <member name="M:QLTTBTXH.API.Controllers.DashboardController.Get">
+            <summary>Tổng quan số liệu dùng cho Dashboard (Admin, Trưởng phòng, Cán bộ).</summary>
+        </member>
+        <member name="M:QLTTBTXH.API.Controllers.DashboardController.ChildrenByStatus">
+            <summary>Phân bổ trạng thái trẻ theo nhóm (cho biểu đồ).</summary>
+        </member>
+        <member name="M:QLTTBTXH.API.Controllers.GiayToController.GetAll(System.String,System.String,System.String)">
+            <summary>Danh sách giấy tờ, có thể lọc theo yêu cầu gửi trẻ hoặc yêu cầu nhận nuôi.</summary>
+        </member>
+        <member name="M:QLTTBTXH.API.Controllers.GiayToController.Upload(Microsoft.AspNetCore.Http.IFormFile,System.String,System.String,System.String,System.String)">
+            <summary>Upload file giấy tờ (multipart/form-data). Lưu vào wwwroot/uploads/giayto.</summary>
+        </member>
+        <member name="M:QLTTBTXH.API.Controllers.HoSoNhanNuoiController.Approve(System.String)">
+            <summary>Hoàn tất hồ sơ: cập nhật trạng thái + NgayDuyet + trạng thái trẻ (Đã nhận nuôi) + ngày nhận nuôi.</summary>
+        </member>
+        <member name="M:QLTTBTXH.API.Controllers.TreController.GetAll(QLTTBTXH.API.DTOs.Common.QueryParams)">
+            <summary>Danh sách trẻ (có phân trang và lọc theo trạng thái, từ khoá).</summary>
+        </member>
+        <member name="M:QLTTBTXH.API.Controllers.TreController.Vaccinations(System.String)">
+            <summary>Trả về lịch sử tiêm chủng của một trẻ.</summary>
+        </member>
+        <member name="M:QLTTBTXH.API.Controllers.TreController.Health(System.String)">
+            <summary>Lịch sử theo dõi sức khỏe của một trẻ.</summary>
+        </member>
+        <member name="M:QLTTBTXH.API.Controllers.YeuCauGuiTreController.GetAll(QLTTBTXH.API.DTOs.Common.QueryParams)">
+            <summary>Danh sách yêu cầu gửi trẻ. Lọc theo SenderId (FE sender role), hoặc Status.</summary>
+        </member>
+        <member name="M:QLTTBTXH.API.Controllers.YeuCauGuiTreController.Create(QLTTBTXH.API.DTOs.YeuCauGuiTre.CreateYeuCauGuiTreDto)">
+            <summary>Tạo yêu cầu gửi trẻ (giống sp_TaoYeuCauGuiTre).</summary>
+        </member>
+        <member name="M:QLTTBTXH.API.Controllers.YeuCauGuiTreController.Approve(System.String,System.String)">
+            <summary>Duyệt yêu cầu gửi trẻ (giống sp_DuyetYeuCauGuiTre). Tự động tạo hồ sơ tiếp nhận và bản ghi trẻ.</summary>
+        </member>
+        <member name="M:QLTTBTXH.API.Controllers.YeuCauGuiTreController.Reject(System.String,QLTTBTXH.API.DTOs.YeuCauGuiTre.RejectDto)">
+            <summary>Từ chối yêu cầu gửi trẻ.</summary>
+        </member>
+        <member name="P:QLTTBTXH.API.DTOs.Auth.LoginDto.Email">
+            <summary>Email hoặc Số điện thoại</summary>
+        </member>
+        <member name="P:QLTTBTXH.API.DTOs.Auth.UserInfoDto.Role">
+            <summary>Primary role name (for FE role-based routing).</summary>
+        </member>
+        <member name="T:QLTTBTXH.API.DTOs.Common.ApiResponse`1">
+            <summary>Standard envelope returned by most endpoints (mirrors FE expectations).</summary>
+        </member>
+        <member name="P:QLTTBTXH.API.DTOs.NguoiDung.NguoiDungDto.FullName">
+            <summary>Alias of HoTen for FE compatibility.</summary>
+        </member>
+        <member name="P:QLTTBTXH.API.DTOs.NguoiDung.CreateNguoiDungDto.Roles">
+            <summary>Role codes to assign (ADMI, QLNT, QLNN, NGGT, NGNN, TPQL). Optional.</summary>
+        </member>
+        <member name="P:QLTTBTXH.API.DTOs.YeuCauGuiTre.CreateYeuCauGuiTreDto.MaNguoiGui">
+            <summary>Nếu không truyền, BE sẽ lấy user hiện tại từ JWT.</summary>
+        </member>
+        <member name="P:QLTTBTXH.API.DTOs.YeuCauNhanNuoi.CreateYeuCauNhanNuoiDto.MaNguoiNhan">
+            <summary>Nếu null thì lấy từ JWT.</summary>
+        </member>
+        <member name="T:QLTTBTXH.API.Services.ICodeGenerator">
+            <summary>
+            Generates the next business code for key entities (ND000001, TRE00001, YCGT0001, ...),
+            mirroring the logic in the fn_TaoMa* SQL functions from the seed script.
+            </summary>
+        </member>
+        <member name="T:QLTTBTXH.API.Services.PasswordService">
+            <summary>
+            Backward-compatible password service: accepts both plain passwords (as stored in the seed SQL, e.g. '123456')
+            and BCrypt hashes. New passwords always use BCrypt.
+            </summary>
+        </member>
+        <member name="T:QLTTBTXH.API.Services.Roles">
+            <summary>Role codes (VAITRO.MaVaiTro) used in [Authorize(Roles = ...)].</summary>
+        </member>
+        <member name="M:QLTTBTXH.API.Services.Roles.ToFeKey(System.String)">
+            <summary>Map role code → FE route key (admin / staff-reception / staff-adoption / sender / adopter / manager).</summary>
+        </member>
+    </members>
+</doc>
